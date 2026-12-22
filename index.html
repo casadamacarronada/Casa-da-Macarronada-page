@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa da Macarronada — Peça sua macarronada no Outeiro</title>
+  <meta name="description" content="Macarronada de carne, frango ou mista a partir de R$ 20. Entregas das 18h às 23h, segunda e de quarta a domingo, no Outeiro. Monte seu pedido e envie pelo WhatsApp.">
+  <meta name="theme-color" content="#7a1f1f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Casa da Macarronada — Hoje tem macarronada">
+  <meta property="og:description" content="Pequena R$ 20, média R$ 25 e grande R$ 30. Carne, frango ou mista. Entregas das 18h às 23h (terça fechado). Peça pelo WhatsApp.">
+  <meta property="og:image" content="assets/macarronada-hero.webp">
+  <link rel="icon" type="image/webp" href="assets/logo-casa-da-macarronada.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Casa da Macarronada",
+    "servesCuisine": "Macarronada",
+    "priceRange": "R$ 20–R$ 30",
+    "telephone": "+55 98 8504-7245",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Avenida Clodomir Cardoso, 1909",
+      "addressLocality": "Outeiro",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "18:00",
+      "closes": "23:00"
+    }],
+    "sameAs": ["https://www.instagram.com/casadamacarronada_/"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#pedido">Ir direto para montar o pedido</a>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Casa da Macarronada — início">
+      <img class="brand-logo" src="assets/logo-casa-da-macarronada.webp" alt="" width="44" height="44">
+      <span>Casa da <strong>Macarronada</strong></span>
+    </a>
+    <p class="status-pill" data-status-pill role="status">Verificando horário…</p>
+    <a class="btn btn-small btn-whatsapp" href="https://wa.me/559885047245?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20%F0%9F%8D%9D" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+  </header>
+
+  <main id="inicio">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Macarronada · Outeiro · Entrega e retirada</p>
+        <h1>Hoje tem<br><em>macarronada.</em></h1>
+        <p class="hero-lead">Carne, frango ou mista, nos tamanhos pequena, média e grande — a partir de <strong>R$ 20</strong>. Monte seu pedido aqui e ele chega prontinho no nosso WhatsApp.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pedido">Montar meu pedido</a>
+          <a class="btn btn-outline" href="#cardapio">Ver cardápio e preços</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>18h às 23h</strong><span>entregas · seg e qua a dom</span></li>
+          <li><strong>R$ 6</strong><span>entrega dentro da cidade</span></li>
+          <li><strong>Terça fechado</strong><span>descanso da cozinha</span></li>
+        </ul>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/macarronada-hero.webp" alt="Imagem ilustrativa de macarronada com molho de carne, creme branco e batata palha crocante, servida em tigela rústica" width="1200" height="900" fetchpriority="high">
+        <figcaption>Macarronada caprichada, feita na hora.</figcaption>
+        <span class="stamp" aria-hidden="true">a partir de<br><strong>R$ 20</strong></span>
+      </figure>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <span>Carne</span><span>·</span><span>Frango</span><span>·</span><span>Mista</span><span>·</span>
+      <span>Pequena R$ 20</span><span>·</span><span>Média R$ 25</span><span>·</span><span>Grande R$ 30</span><span>·</span>
+      <span>Pix ou espécie</span>
+    </div>
+
+    <!-- ============ CARDÁPIO ============ -->
+    <section class="section menu" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="section-head">
+        <p class="eyebrow">Cardápio da casa</p>
+        <h2 id="cardapio-titulo">Preço claro, sem surpresa</h2>
+        <p>Você escolhe o tamanho e o sabor. O refrigerante e a entrega entram na conta só se você quiser.</p>
+      </div>
+
+      <div class="menu-board">
+        <div class="menu-col">
+          <h3>🍝 Macarronada</h3>
+          <ul class="price-list">
+            <li><span>Pequena</span><span class="dots" aria-hidden="true"></span><strong>R$ 20</strong></li>
+            <li><span>Média</span><span class="dots" aria-hidden="true"></span><strong>R$ 25</strong></li>
+            <li><span>Grande</span><span class="dots" aria-hidden="true"></span><strong>R$ 30</strong></li>
+          </ul>
+          <p class="menu-note"><strong>Sabores:</strong> 🥩 carne · 🍗 frango · 🥩🍗 mista</p>
+        </div>
+        <div class="menu-col">
+          <h3>🥤 Refrigerantes</h3>
+          <ul class="price-list">
+            <li><span>Latinha</span><span class="dots" aria-hidden="true"></span><strong>R$ 6</strong></li>
+            <li><span>1 litro</span><span class="dots" aria-hidden="true"></span><strong>R$ 10</strong></li>
+            <li><span>1,5 litro <small>(consultar disponibilidade)</small></span><span class="dots" aria-hidden="true"></span><strong>R$ 12</strong></li>
+            <li><span>2 litros <small>(consultar disponibilidade)</small></span><span class="dots" aria-hidden="true"></span><strong>R$ 15</strong></li>
+          </ul>
+        </div>
+        <div class="menu-col">
+          <h3>🛵 Entrega e retirada</h3>
+          <ul class="price-list">
+            <li><span>Dentro da cidade</span><span class="dots" aria-hidden="true"></span><strong>R$ 6</strong></li>
+            <li><span>Arredores da cidade</span><span class="dots" aria-hidden="true"></span><strong>R$ 8</strong></li>
+            <li><span>Retirada no local</span><span class="dots" aria-hidden="true"></span><strong>sem taxa</strong></li>
+          </ul>
+          <p class="menu-note">Após as 23h, somente retirada — e só com confirmação da nossa equipe.</p>
+        </div>
+      </div>
+
+      <div class="photo-strip" aria-label="Imagens ilustrativas da macarronada da casa">
+        <figure>
+          <img src="assets/macarronada-garfo.webp" alt="Imagem ilustrativa de garfo enrolando macarronada com molho, creme e batata palha" width="900" height="900" loading="lazy">
+          <figcaption>Enrolada no garfo, do jeitinho certo</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/macarronada-frango.webp" alt="Imagem ilustrativa de macarronada de frango desfiado com creme branco e batata palha crocante" width="900" height="900" loading="lazy">
+          <figcaption>Frango desfiado, creme e batata palha</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/macarronada-duas-porcoes.webp" alt="Imagem ilustrativa de duas porções de macarronada vistas de cima, com molho, creme branco e batata palha" width="900" height="900" loading="lazy">
+          <figcaption>Pra dividir… ou não</figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <!-- ============ MONTE SEU PEDIDO ============ -->
+    <section class="section order" id="pedido" aria-labelledby="pedido-titulo">
+      <div class="section-head">
+        <p class="eyebrow">Pedido pelo WhatsApp</p>
+        <h2 id="pedido-titulo">Monte seu pedido</h2>
+        <p>Escolha as opções, confira o total e toque no botão verde. O WhatsApp abre com a mensagem já escrita — é só enviar.</p>
+      </div>
+
+      <p class="status-banner" data-status-banner role="status">Verificando o horário de atendimento…</p>
+
+      <form id="order-form" novalidate>
+        <div class="form-main">
+          <fieldset>
+            <legend><span class="step">1</span> Qual o tamanho?</legend>
+            <div class="options options-3">
+              <label class="option">
+                <input type="radio" name="tamanho" value="pequena">
+                <span class="option-name">Pequena</span>
+                <span class="option-price">R$ 20</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="tamanho" value="media" checked>
+                <span class="option-name">Média</span>
+                <span class="option-price">R$ 25</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="tamanho" value="grande">
+                <span class="option-name">Grande</span>
+                <span class="option-price">R$ 30</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step">2</span> Qual o sabor?</legend>
+            <div class="options options-3">
+              <label class="option">
+                <input type="radio" name="sabor" value="carne">
+                <span class="option-name">🥩 Carne</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="sabor" value="frango">
+                <span class="option-name">🍗 Frango</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="sabor" value="mista" checked>
+                <span class="option-name">🥩🍗 Mista</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step">3</span> Vai um refrigerante?</legend>
+            <div class="options options-3">
+              <label class="option">
+                <input type="radio" name="refrigerante" value="nenhum" checked>
+                <span class="option-name">Sem refrigerante</span>
+                <span class="option-price">R$ 0</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="refrigerante" value="latinha">
+                <span class="option-name">Latinha</span>
+                <span class="option-price">R$ 6</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="refrigerante" value="1l">
+                <span class="option-name">1 litro</span>
+                <span class="option-price">R$ 10</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="refrigerante" value="1_5l">
+                <span class="option-name">1,5 litro</span>
+                <span class="option-price">R$ 12</span>
+                <span class="option-hint">consultar disponibilidade</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="refrigerante" value="2l">
+                <span class="option-name">2 litros</span>
+                <span class="option-price">R$ 15</span>
+                <span class="option-hint">consultar disponibilidade</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step">4</span> Entrega ou retirada?</legend>
+            <div class="options options-2">
+              <label class="option">
+                <input type="radio" name="recebimento" value="entrega" checked>
+                <span class="option-name">🛵 Entrega</span>
+                <span class="option-hint">das 18h às 23h</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="recebimento" value="retirada">
+                <span class="option-name">🥡 Retirada</span>
+                <span class="option-hint">sem taxa · Av. Clodomir Cardoso, 1909</span>
+              </label>
+            </div>
+
+            <div id="delivery-fields">
+              <p class="field-label" id="zona-label">Onde é a entrega?</p>
+              <div class="options options-2" role="group" aria-labelledby="zona-label">
+                <label class="option">
+                  <input type="radio" name="zona" value="cidade" checked>
+                  <span class="option-name">Dentro da cidade</span>
+                  <span class="option-price">R$ 6</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="zona" value="arredores">
+                  <span class="option-name">Arredores da cidade</span>
+                  <span class="option-price">R$ 8</span>
+                </label>
+              </div>
+
+              <label class="text-field" for="endereco">
+                <span>Endereço de entrega <strong aria-hidden="true">*</strong></span>
+                <input type="text" id="endereco" name="endereco" autocomplete="street-address"
+                       placeholder="Rua, número, bairro e um ponto de referência">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step">5</span> Pagamento e detalhes</legend>
+            <div class="options options-2">
+              <label class="option">
+                <input type="radio" name="pagamento" value="pix" checked>
+                <span class="option-name">💠 Pix</span>
+                <span class="option-hint">a chave a gente passa no WhatsApp</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="pagamento" value="especie">
+                <span class="option-name">💵 Espécie</span>
+                <span class="option-hint">dinheiro na entrega ou retirada</span>
+              </label>
+            </div>
+
+            <label class="text-field" for="nome">
+              <span>Seu nome <small>(opcional)</small></span>
+              <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?">
+            </label>
+
+            <label class="text-field" for="observacao">
+              <span>Observação <small>(opcional)</small></span>
+              <textarea id="observacao" name="observacao" rows="2"
+                        placeholder="Ex.: sem cebola, troco para R$ 50, capricha no molho…"></textarea>
+            </label>
+          </fieldset>
+        </div>
+
+        <aside class="summary" aria-labelledby="resumo-titulo">
+          <h3 id="resumo-titulo">Seu pedido</h3>
+          <ul class="summary-lines" id="summary-lines"></ul>
+          <p class="summary-total"><span>Total</span><strong id="summary-total">R$ 0,00</strong></p>
+          <p class="summary-note" id="summary-note"></p>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-whatsapp btn-submit">
+            Enviar pedido no WhatsApp
+          </button>
+          <p class="summary-foot">Você confere tudo na conversa antes de enviar. A gente confirma o pedido por lá. 🍝</p>
+        </aside>
+      </form>
+    </section>
+
+    <!-- ============ COMO FUNCIONA ============ -->
+    <section class="section how" aria-labelledby="como-titulo">
+      <div class="section-head">
+        <p class="eyebrow">Sem complicação</p>
+        <h2 id="como-titulo">Como funciona</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-number" aria-hidden="true">1</span>
+          <h3>Monte aqui</h3>
+          <p>Tamanho, sabor, refrigerante e entrega ou retirada. O total aparece na hora, com a taxa já incluída.</p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">2</span>
+          <h3>Envie no WhatsApp</h3>
+          <p>O botão abre a conversa com o pedido escrito. Você só aperta enviar e aguarda nossa confirmação.</p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">3</span>
+          <h3>Pague do seu jeito</h3>
+          <p>Pix ou espécie. Entregas das 18h às 23h; depois disso, só retirada com confirmação da equipe.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ HORÁRIO / ENDEREÇO ============ -->
+    <section class="section visit" aria-labelledby="visite-titulo">
+      <div class="visit-card">
+        <div>
+          <p class="eyebrow">Horário e endereço</p>
+          <h2 id="visite-titulo">Passe aqui ou peça de casa</h2>
+          <p class="status-banner status-banner-inline" data-status-banner role="status">Verificando o horário de atendimento…</p>
+          <ul class="visit-list">
+            <li><strong>📅 Dias:</strong> segunda e de quarta a domingo · <strong>terça-feira fechado</strong></li>
+            <li><strong>🛵 Entregas:</strong> das 18h às 23h (cidade R$ 6 · arredores R$ 8)</li>
+            <li><strong>🥡 Após as 23h:</strong> somente retirada, sujeita à confirmação da equipe</li>
+            <li><strong>📍 Endereço:</strong> Avenida Clodomir Cardoso, 1909, Outeiro</li>
+            <li><strong>📸 Instagram:</strong> <a href="https://www.instagram.com/casadamacarronada_/" target="_blank" rel="noopener">@casadamacarronada_</a></li>
+          </ul>
+        </div>
+        <div class="visit-actions">
+          <a class="btn btn-primary" href="#pedido">Montar meu pedido</a>
+          <a class="btn btn-whatsapp" href="https://wa.me/559885047245?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20%F0%9F%8D%9D" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <p>WhatsApp de pedidos:<br><a href="tel:+559885047245">(98) 8504-7245</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img class="footer-logo" src="assets/logo-casa-da-macarronada.webp" alt="Logo da Casa da Macarronada" width="84" height="84" loading="lazy">
+    <p><strong>Casa da Macarronada</strong> 🍝 Avenida Clodomir Cardoso, 1909, Outeiro</p>
+    <p>Segunda e quarta a domingo · entregas das 18h às 23h · terça-feira fechado</p>
+    <p><a href="https://www.instagram.com/casadamacarronada_/" target="_blank" rel="noopener">@casadamacarronada_</a></p>
+  </footer>
+
+  <a class="mobile-cta" id="mobile-cta" href="#pedido">
+    <span>Montar meu pedido</span><strong>a partir de R$ 20</strong>
+  </a>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
