@@ -124,3 +124,5 @@ texto alternativo — não são fotos da loja. A logo real aparece no topo, no
 rodapé e como favicon. O visual foi refinado para um acabamento sofisticado
 de trattoria editorial, mobile-first (hero com uma imagem 4:3, galeria
 empilhada no celular).
+
+Deploy automático: conectado à Vercel via GitHub (branch main).
