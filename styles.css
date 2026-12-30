@@ -556,3 +556,93 @@ legend { font-weight: 600; }
   .hero-facts strong { font-size: 1rem; }
   .hero-facts span { font-size: .76rem; line-height: 1.35; }
 }
+
+/* ============================================================
+   Popup de tela cheia — recesso de fim de ano (29–31/12/2026)
+   Papel creme texturizado, tag vermelha sólida, filete dourado.
+   Sem sombra preta atrás do nome; legibilidade acima de tudo.
+   ============================================================ */
+body.popup-open { overflow: hidden; }
+.recess-popup {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  padding: 1rem;
+  background:
+    radial-gradient(900px 520px at 50% -8%, rgba(244, 178, 42, .28), transparent 62%),
+    radial-gradient(circle at 1px 1px, rgba(59, 33, 17, .08) 1px, transparent 0) 0 0 / 20px 20px,
+    linear-gradient(170deg, #fbf4df, #f7eed8 55%, #f1dfba);
+  overflow-y: auto;
+}
+.recess-popup[hidden] { display: none; }
+.recess-card {
+  position: relative;
+  width: min(520px, 100%);
+  text-align: center;
+  padding: 2.2rem 1.6rem 1.9rem;
+  background: linear-gradient(180deg, #fffdf6, #fdf6e3);
+  border: 1px solid var(--gold-soft);
+  outline: 3px double var(--gold);
+  outline-offset: -10px;
+  border-radius: 22px;
+  box-shadow: 0 30px 60px -24px rgba(122, 31, 31, .45);
+}
+.recess-x {
+  position: absolute; top: .7rem; right: .9rem;
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--tomato-dark);
+  font-size: 1.7rem; line-height: 1; cursor: pointer;
+}
+.recess-logo {
+  width: 118px; height: 118px; margin: 0 auto .9rem;
+  border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--gold-soft);
+  box-shadow: 0 14px 28px -14px rgba(122, 31, 31, .55);
+}
+.recess-tag {
+  display: inline-block; margin: 0 0 1rem;
+  padding: .5rem 1.15rem; border-radius: 999px;
+  background: linear-gradient(180deg, #d92313, #c81001 55%, #a30d00);
+  color: #fff; font-weight: 800; font-size: .82rem;
+  letter-spacing: .14em; text-transform: uppercase;
+  box-shadow: 0 12px 22px -10px rgba(163, 13, 0, .65);
+}
+.recess-card h2 {
+  font-size: clamp(2.3rem, 9vw, 3.3rem); font-weight: 600; color: #3b2111;
+}
+.recess-card h2 em { color: #c81001; font-style: italic; }
+.recess-text {
+  margin: 1rem auto 0; max-width: 24rem;
+  font-size: 1.08rem; line-height: 1.6; color: #5d4636;
+}
+.recess-dates {
+  display: flex; justify-content: center; gap: .6rem; margin: 1.25rem 0;
+}
+.recess-dates span {
+  padding: .55rem .95rem; border-radius: 12px;
+  border: 1px solid var(--gold-soft);
+  background: #f7eed8; color: #7a1f1f;
+  font-family: var(--serif); font-weight: 700; font-size: 1.05rem;
+  text-decoration: line-through; text-decoration-color: rgba(200, 16, 1, .65);
+  text-decoration-thickness: 2px;
+}
+.recess-back { margin: 0; font-size: 1.14rem; color: #3b2111; }
+.recess-back strong { color: #c81001; }
+.recess-wish {
+  margin: .7rem auto 0; max-width: 22rem;
+  font-family: var(--serif); font-style: italic; color: #5d4636;
+}
+.recess-actions {
+  display: grid; gap: .7rem; margin-top: 1.6rem;
+}
+.recess-btn { width: 100%; min-height: 54px; }
+@media (min-width: 560px) {
+  .recess-actions { grid-template-columns: 1.3fr 1fr; }
+  .recess-card { padding: 2.6rem 2.4rem 2.2rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .recess-card { animation: recess-in .35s ease both; }
+  @keyframes recess-in {
+    from { opacity: 0; transform: translateY(14px) scale(.985); }
+    to { opacity: 1; transform: none; }
+  }
+}

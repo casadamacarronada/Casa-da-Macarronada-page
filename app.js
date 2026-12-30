@@ -41,17 +41,45 @@
 
   /* Status pelo relógio da loja (America/Fortaleza), não pelo do visitante.
      Terça = fechado. Seg e qua–dom: entrega 18h–23h; após 23h, só retirada
-     com confirmação; antes das 18h, fechado. */
+     com confirmação; antes das 18h, fechado.
+     Recesso de fim de ano 2026: fechado de 29 a 31/12, volta 01/01/2027
+     às 18h (a regra abaixo só vale nessas datas e expira sozinha). */
+  function isoDateInShop(date) {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(date || new Date());
+    var ymd = {};
+    parts.forEach(function (p) { ymd[p.type] = p.value; });
+    return ymd.year + "-" + ymd.month + "-" + ymd.day;
+  }
+
+  /* Recesso de fim de ano 2026: fechado 29, 30 e 31/12. */
+  function isRecess(date) {
+    var iso = isoDateInShop(date);
+    return iso >= "2026-12-29" && iso <= "2026-12-31";
+  }
+
   function getStatus(date) {
     var parts = new Intl.DateTimeFormat("en-US", {
-      timeZone: TIME_ZONE, weekday: "short", hour: "numeric", hourCycle: "h23"
+      timeZone: TIME_ZONE, weekday: "short", hour: "numeric", hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit"
     }).formatToParts(date || new Date());
-    var weekday = "", hour = 0;
+    var weekday = "", hour = 0, isoDate = "";
+    var ymd = {};
     parts.forEach(function (p) {
       if (p.type === "weekday") weekday = p.value;
       if (p.type === "hour") hour = parseInt(p.value, 10) % 24;
+      if (p.type === "year" || p.type === "month" || p.type === "day") ymd[p.type] = p.value;
     });
+    isoDate = ymd.year + "-" + ymd.month + "-" + ymd.day;
 
+    if (isoDate >= "2026-12-29" && isoDate <= "2026-12-31") {
+      return {
+        state: "closed",
+        pill: "Recesso de fim de ano",
+        banner: "🎆 Estamos de recesso de fim de ano: fechados de 29 a 31/12. Voltamos sexta, 01/01, às 18h, com entregas até às 23h. Feliz Ano Novo! 🍝"
+      };
+    }
     if (weekday === "Tue") {
       return {
         state: "closed",
@@ -126,7 +154,7 @@
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
       PRICES: PRICES, LABELS: LABELS, formatBRL: formatBRL,
-      calculate: calculate, getStatus: getStatus,
+      calculate: calculate, getStatus: getStatus, isRecess: isRecess,
       buildMessage: buildMessage, whatsappUrl: whatsappUrl
     };
   }
@@ -234,6 +262,32 @@
     }, { rootMargin: "-15% 0px -15% 0px" }).observe(orderSection);
   }
 
+  /* Popup de tela cheia do recesso: só aparece de 29 a 31/12/2026,
+     uma vez por sessão; fechar libera o cardápio normalmente. */
+  function initRecessPopup() {
+    var popup = document.querySelector("[data-recess-popup]");
+    if (!popup || !isRecess()) return;
+    try {
+      if (sessionStorage.getItem("recesso-popup-visto") === "1") return;
+    } catch (e) { /* sem sessionStorage, mostra mesmo assim */ }
+    popup.hidden = false;
+    document.body.classList.add("popup-open");
+    var closeBtn = popup.querySelector("[data-recess-close]");
+    function close() {
+      popup.hidden = true;
+      document.body.classList.remove("popup-open");
+      try { sessionStorage.setItem("recesso-popup-visto", "1"); } catch (e) {}
+      document.removeEventListener("keydown", onKey);
+    }
+    function onKey(event) { if (event.key === "Escape") close(); }
+    popup.querySelectorAll("[data-recess-close]").forEach(function (el) {
+      el.addEventListener("click", close);
+    });
+    document.addEventListener("keydown", onKey);
+    if (closeBtn) closeBtn.focus();
+  }
+
+  initRecessPopup();
   renderStatus();
   render();
   setInterval(function () { renderStatus(); render(); }, 60000);

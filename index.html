@@ -38,6 +38,26 @@
   </script>
 </head>
 <body>
+  <!-- Popup de tela cheia: recesso de fim de ano (só 29–31/12/2026, via app.js) -->
+  <div class="recess-popup" data-recess-popup hidden role="dialog" aria-modal="true" aria-labelledby="recess-title">
+    <div class="recess-card">
+      <button class="recess-x" type="button" data-recess-close aria-label="Fechar aviso">×</button>
+      <img class="recess-logo" src="assets/logo-casa-da-macarronada.webp" alt="Logo da Casa da Macarronada" width="120" height="120">
+      <p class="recess-tag">Aviso de fim de ano</p>
+      <h2 id="recess-title">Recesso de<br><em>fim de ano</em></h2>
+      <p class="recess-text">Estaremos <strong>fechados nos dias 29, 30 e 31/12</strong> para descansar e celebrar com a família.</p>
+      <div class="recess-dates" aria-label="Dias fechados">
+        <span>29/12</span><span>30/12</span><span>31/12</span>
+      </div>
+      <p class="recess-back">Voltamos <strong>sexta, 01/01</strong>, das <strong>18h às 23h</strong> 🍝</p>
+      <p class="recess-wish">Feliz Ano Novo! Obrigado por fazer parte do nosso ano.</p>
+      <div class="recess-actions">
+        <button class="btn btn-primary recess-btn" type="button" data-recess-close>Entendi, ver o cardápio</button>
+        <a class="btn btn-outline recess-btn" href="https://www.instagram.com/casadamacarronada_/" target="_blank" rel="noopener">@casadamacarronada_</a>
+      </div>
+    </div>
+  </div>
+
   <a class="skip-link" href="#pedido">Ir direto para montar o pedido</a>
 
   <header class="topbar">
