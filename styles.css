@@ -646,3 +646,90 @@ body.popup-open { overflow: hidden; }
     to { opacity: 1; transform: none; }
   }
 }
+
+/* ============================================================
+   Marca v1.3 (2026-12-30) — Rubik, a fonte única da casa,
+   e tag vermelha retangular de canto leve como assinatura.
+   800 manchetes/preços/horários/tag · 700 rótulos/botões ·
+   600 apoio · 500 texto curto · 400 texto longo.
+   A serifada vive só dentro da logo, que não muda.
+   ============================================================ */
+:root {
+  --rubik: "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --serif: var(--rubik);
+  --sans: var(--rubik);
+  --ink: #3b2111;
+  --tomato: #c81001;
+  --tomato-dark: #a30d00;
+  --mustard: #cd8032;
+  --gold: #c99a4a;
+  --tag-red: linear-gradient(180deg, #d92313, #c81001 55%, #a30d00);
+  --tag-shadow: 0 12px 22px -10px rgba(120, 8, 24, .55);
+}
+body { font-family: var(--rubik); font-weight: 400; }
+h1, h2, h3 { font-family: var(--rubik); font-weight: 800; letter-spacing: -.01em; }
+.hero h1, .section-head h2, .visit-card h2, .recess-card h2 { font-weight: 800; }
+.hero h1 em, .recess-card h2 em { font-style: normal; color: var(--tomato); }
+.brand { font-family: var(--rubik); font-weight: 800; }
+.hero-lead, .section-head p:last-child, .steps p, .recess-text { font-weight: 500; }
+.hero-facts strong, .price-list strong, .option-price,
+.summary-total strong, .stamp strong, .recess-dates span,
+.mobile-cta strong { font-family: var(--rubik); font-weight: 800; font-style: normal; }
+.hero-facts span, .option-hint, .menu-note, .summary-note,
+.summary-foot, .visit-actions p { font-weight: 600; }
+.btn, .option-name, .field-label, .text-field > span,
+.footer a, .status-banner, .form-error { font-weight: 700; }
+legend { font-family: var(--rubik); font-weight: 800; }
+legend .step, .step-number { font-family: var(--rubik); font-weight: 800; }
+.hero-figure figcaption, .photo-strip figcaption, .ribbon, .recess-wish {
+  font-family: var(--rubik); font-style: normal; font-weight: 500;
+}
+.ribbon { font-weight: 700; }
+.summary-lines li { font-weight: 500; }
+.summary-total { font-weight: 700; }
+.visit-list strong, .footer strong, .recess-back strong { font-weight: 800; }
+.text-field small { font-weight: 500; }
+
+/* Tag de assinatura: retângulo de canto leve (raio ~.2em), sólida,
+   largura nascida do texto, sombra suave colorida (vinho). */
+.eyebrow {
+  display: inline-block;
+  padding: .30em .46em .32em;
+  border-radius: .2em;
+  background: var(--tag-red);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: .08em;
+  box-shadow: var(--tag-shadow);
+}
+.eyebrow::before { content: none; }
+.recess-tag {
+  padding: .30em .46em .32em;
+  border-radius: .2em;
+  background: var(--tag-red);
+  box-shadow: var(--tag-shadow);
+}
+/* selo de preço do hero vira tag retangular */
+.stamp {
+  width: auto; height: auto;
+  left: auto; right: 14px; bottom: 58px;
+  padding: .42em .62em .46em;
+  border: 0; outline: 0; border-radius: .2em;
+  background: var(--tag-red);
+  box-shadow: var(--tag-shadow);
+  transform: rotate(-3deg);
+  font-weight: 800; letter-spacing: .04em; line-height: 1.2;
+}
+.stamp strong { font-size: 1.35rem; }
+/* status: canto leve, cor por estado (legibilidade manda) */
+.status-pill {
+  border-radius: .2em; font-weight: 800;
+  padding: .32em .6em .36em;
+}
+.status-banner { font-weight: 700; border-radius: 12px; }
+/* botões e CTA no mesmo canto leve da marca */
+.btn, .mobile-cta { border-radius: 12px; }
+@media (max-width: 759px) {
+  .eyebrow { font-size: .68rem; letter-spacing: .06em; }
+  .stamp { bottom: 54px; }
+}
