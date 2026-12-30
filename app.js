@@ -262,21 +262,17 @@
     }, { rootMargin: "-15% 0px -15% 0px" }).observe(orderSection);
   }
 
-  /* Popup de tela cheia do recesso: só aparece de 29 a 31/12/2026,
-     uma vez por sessão; fechar libera o cardápio normalmente. */
+  /* Popup de tela cheia do recesso: aparece em TODA visita de
+     29 a 31/12/2026 (sem trava de sessão); fechar libera o cardápio. */
   function initRecessPopup() {
     var popup = document.querySelector("[data-recess-popup]");
     if (!popup || !isRecess()) return;
-    try {
-      if (sessionStorage.getItem("recesso-popup-visto") === "1") return;
-    } catch (e) { /* sem sessionStorage, mostra mesmo assim */ }
     popup.hidden = false;
     document.body.classList.add("popup-open");
     var closeBtn = popup.querySelector("[data-recess-close]");
     function close() {
       popup.hidden = true;
       document.body.classList.remove("popup-open");
-      try { sessionStorage.setItem("recesso-popup-visto", "1"); } catch (e) {}
       document.removeEventListener("keydown", onKey);
     }
     function onKey(event) { if (event.key === "Escape") close(); }
