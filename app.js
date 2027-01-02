@@ -126,7 +126,7 @@
       lines.push("*Entrega:* " + LABELS.zona[order.zona] + " (" + formatBRL(totals.fee) + ")");
       lines.push("*Endereço:* " + order.endereco);
     } else {
-      lines.push("*Retirada no local* (sem taxa) — Av. Clodomir Cardoso, 1909, Outeiro");
+      lines.push("*Retirada no local* (sem taxa) — Av. Clodomir Cardoso, 1900, Outeiro");
     }
     lines.push("*Pagamento:* " + LABELS.pagamento[order.pagamento]);
     if (order.observacao) lines.push("*Observação:* " + order.observacao);
